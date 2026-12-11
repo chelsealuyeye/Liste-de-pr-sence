@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liste de Présence - Chelsea</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;padding:20px}
+.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:15px}
+h1{text-align:center;color:#6a1b9a}
+input{width:70%;padding:10px;border-radius:8px;border:1px solid #ccc}
+button{padding:10px 15px;border:none;border-radius:8px;background:#6a1b9a;color:white}
+li{background:#f9f9f9;margin:10px 0;padding:10px;border-radius:8px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📋 Liste de Présence</h1>
+<p style="text-align:center">Chelsea - Gestion des présences</p>
+<input type="text" id="nom" placeholder="Nom de la personne...">
+<button onclick="ajouter()">Ajouter</button>
+<ul id="liste"></ul>
+<p id="total">Total : 0 personne(s)</p>
+</div>
+<script>
+let personnes = JSON.parse(localStorage.getItem('liste') || '[]');
+function afficher(){
+  let liste = document.getElementById('liste');
+  liste.innerHTML = '';
+  personnes.forEach((p, i) => {
+    liste.innerHTML += `<li>${p} <button onclick="supprimer(${i})">X</button></li>`;
+  });
+  document.getElementById('total').innerText = 'Total : ' + personnes.length + ' personne(s)';
+}
+function ajouter(){
+  let nom = document.getElementById('nom').value;
+  if(nom === '') return;
+  personnes.push(nom);
+  localStorage.setItem('liste', JSON.stringify(personnes));
+  document.getElementById('nom').value = '';
+  afficher();
+}
+function supprimer(i){
+  personnes.splice(i, 1);
+  localStorage.setItem('liste', JSON.stringify(personnes));
+  afficher();
+}
+afficher();
+</script>
+</body>
+</html>
